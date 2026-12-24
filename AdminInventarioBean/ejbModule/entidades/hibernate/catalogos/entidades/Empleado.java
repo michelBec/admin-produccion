@@ -37,17 +37,18 @@ public class Empleado extends BaseEntity
 	@Column(name = "materno")
 	private String materno;
 	
-	@Column(name = "status")
-	private Integer status;
-	
 	@Column(name = "direccion")
 	private String direccion;
-
+	
 	@Column(name = "codigo_postal")
 	private Integer codigoPostal;
 	
 	@Column(name = "telefono")
 	private Integer telefono;
+	
+	@OneToOne
+	@JoinColumn(name = "almacen_ID")
+	private Almacen almacen;
 	
 	@OneToOne
 	@JoinColumn(name = "area_ID")
@@ -65,6 +66,9 @@ public class Empleado extends BaseEntity
 	
 	@Column(name = "email")
 	private String email;
+	
+	@Column(name = "status")
+	private Integer status;
 	
 	public Empleado() 
 	{
@@ -188,9 +192,18 @@ public class Empleado extends BaseEntity
 		this.email = email;
 	}
 
+	public Almacen getAlmacen() {
+		return almacen;
+	}
+
+	public void setAlmacen(Almacen almacen) {
+		this.almacen = almacen;
+	}
+
 	public Vector toVector() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	
 }

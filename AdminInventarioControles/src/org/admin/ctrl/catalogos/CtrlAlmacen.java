@@ -16,7 +16,7 @@ public class CtrlAlmacen extends ControlComun
 	public Vector<Vector<Object>> buscaTodosAlmacenes() throws Exception 
 	{
 		AlmacenADO miADO = new AlmacenADO();
-		miADO.setBusqueda( miADO.new BuscaTodosAlacenes());
+		miADO.setBusqueda( miADO.new BuscaTodosAlmacenes());
 		Collection<?> col = getSesion().busquedaGenerica(miADO);
 			
 		if(col == null || col.isEmpty())

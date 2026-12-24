@@ -7,8 +7,10 @@ import java.util.stream.Collectors;
 
 import org.admin.ctrl.comun.ControlComun;
 
+import entidades.hibernate.catalogos.ado.AlmacenADO;
 import entidades.hibernate.catalogos.ado.AreaADO;
 import entidades.hibernate.catalogos.ado.TallerADO;
+import entidades.hibernate.catalogos.entidades.Almacen;
 import entidades.hibernate.catalogos.entidades.Area;
 import entidades.hibernate.catalogos.entidades.Empleado;
 import entidades.hibernate.catalogos.entidades.Taller;
@@ -48,6 +50,20 @@ public class CtrlEmpleado extends ControlComun
 		List<Taller> list = (List<Taller>) col.stream().collect(Collectors.toList());
 		return list;
 	}
+	
+	@SuppressWarnings("unchecked")
+	public List<Almacen> buscaAlmacenes() throws Exception 
+	{
+		AlmacenADO miADO = new AlmacenADO();
+		miADO.setBusqueda( miADO.new BuscaTodosAlmacenesActivos());
+		Collection<?> col = getSesion().busquedaGenerica(miADO);
+			
+		if(col == null || col.isEmpty())
+			return new ArrayList<Almacen>();
+		
+		List<Almacen> list = (List<Almacen>) col.stream().collect(Collectors.toList());
+		return list;
+	}
 
 	public void setUnEmpleado(Empleado vo) 
 	{
@@ -69,4 +85,5 @@ public class CtrlEmpleado extends ControlComun
 		// TODO Auto-generated method stub
 		return null;
 	}
+
 }

@@ -14,6 +14,7 @@ import org.neo.admin.gui.administracion.paneles.PnlEmpleado;
 import org.neo.admin.gui.administracion.paneles.PnlEmpleadoConsulta;
 import org.neo.admin.gui.infraestructura.CommonIFrame;
 
+import entidades.hibernate.catalogos.entidades.Almacen;
 import entidades.hibernate.catalogos.entidades.Area;
 import entidades.hibernate.catalogos.entidades.Empleado;
 import entidades.hibernate.catalogos.entidades.Taller;
@@ -71,9 +72,11 @@ public class FrmEmpleado extends CommonIFrame
 	{
 		try 
 		{
+			List<Almacen> lstAlmacenes = ctrl.buscaAlmacenes();
 			List<Area> lstAreas = ctrl.buscaAreas();
 			List<Taller> lstTalleres = ctrl.buscaTalleres();
 			
+			pnlEmpleado.llenaComboAlmacenes(lstAlmacenes);
 			pnlEmpleado.llenaComboAreas(lstAreas);
 			pnlEmpleado.llenaComboTaller(lstTalleres);
 

@@ -676,6 +676,11 @@ public class PnlEmpleado extends JPanel
             return unTipo.getNombreArea();
         }
     }
+	
+	public void llenaComboAlmacenes(List<Almacen> lstAlmacenes) 
+	{
+		lstAlmacenes.stream().forEach(e -> cboAlmacen.addItem(e));
+	}
 
 	public void llenaComboAreas(List<Area> lstAreas) 
 	{
@@ -773,4 +778,6 @@ public class PnlEmpleado extends JPanel
             return unTipo.getNombreAlmacen();
         }
     }
+
+	
 }
