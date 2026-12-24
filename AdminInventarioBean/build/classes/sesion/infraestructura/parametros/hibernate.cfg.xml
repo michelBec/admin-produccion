@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-configuration
+    PUBLIC "-//Hibernate/Hibernate Configuration DTD//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+	<session-factory>
+		<property name="connection.datasource">admin/mec/poolcomun</property>
+		<property name="default_schema">mec_test</property>
+		<!-- JDBC Settings -->
+		<property name="jdbc.use_streams_for_binary">true</property>
+		<property name="hibernate.dialect">org.hibernate.dialect.MySQLInnoDBDialect</property>
+		<property name="max_fetch_depth">1</property>
+		<property name="show_sql">false</property>
+		
+		<!-- Cache settings -->
+		<property name="hibernate.id.new_generator_mappings">false</property>
+		
+		<!-- Mapping files -->
+		<mapping class="entidades.hibernate.catalogos.entidades.Area" />
+		<mapping class="entidades.hibernate.catalogos.entidades.Taller" />
+		<mapping class="entidades.hibernate.catalogos.entidades.Almacen" />
+		<mapping class="entidades.hibernate.catalogos.entidades.Marca" />
+		<mapping class="entidades.hibernate.catalogos.entidades.Modelo" />
+		<mapping class="entidades.hibernate.catalogos.entidades.OrientacionProducto" />
+		<mapping class="entidades.hibernate.catalogos.entidades.CaracteristicaProducto" />
+		<mapping class="entidades.hibernate.catalogos.entidades.TipoProducto" />
+		<mapping class="entidades.hibernate.catalogos.entidades.Producto" />
+		<mapping class="entidades.hibernate.catalogos.entidades.ProductoTaller" />
+		<mapping class="entidades.hibernate.catalogos.entidades.Empleado" />
+		
+		<mapping class="entidades.hibernate.administracion.entidades.Cliente" />
+		
+	</session-factory>
+</hibernate-configuration>

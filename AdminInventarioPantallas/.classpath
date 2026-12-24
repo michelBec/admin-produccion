@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/Librerias"/>
+	<classpathentry kind="lib" path="/Librerias/src/cliente/poi-3.16.jar"/>
+	<classpathentry kind="lib" path="/Librerias/src/cliente/plantillasxlt.jar"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/AdminInventarioControles"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/AdminInventarioBean"/>
+	<classpathentry kind="lib" path="/Librerias/src/cliente/jcalendar.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>
