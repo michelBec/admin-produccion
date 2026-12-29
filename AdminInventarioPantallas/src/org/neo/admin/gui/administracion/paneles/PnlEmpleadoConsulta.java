@@ -15,19 +15,19 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 import org.neo.admin.gui.administracion.FrmEmpleado;
 import org.neo.admin.gui.infraestructura.GenericRenderer;
+import org.neo.admin.gui.infraestructura.JIntegerField;
 import org.neo.admin.gui.infraestructura.JUpperCaseField;
 import org.neo.admin.gui.infraestructura.UtileriasCommonFrame;
 
+import entidades.hibernate.catalogos.entidades.Almacen;
 import entidades.hibernate.catalogos.entidades.Area;
 import entidades.hibernate.catalogos.entidades.Empleado;
 import entidades.hibernate.catalogos.entidades.Taller;
 import sesion.infraestructura.utilerias.ImprimeConsola;
-import entidades.hibernate.catalogos.entidades.Almacen;
 
 public class PnlEmpleadoConsulta extends JPanel
 {
@@ -42,7 +42,7 @@ public class PnlEmpleadoConsulta extends JPanel
 	private JLabel lblCveEmpleado;
 	private JUpperCaseField txtNombre;
 	private JUpperCaseField txtPaterno;
-	private JUpperCaseField txtCveEmpleado;
+	private JIntegerField txtCveEmpleado;
 	private JRadioButton rbCveEmpleado;
 	private JRadioButton rbNombre;
 	private JRadioButton rbPaterno;
@@ -286,7 +286,7 @@ public class PnlEmpleadoConsulta extends JPanel
 				}
 			};
 			
-			String columns[] = {"CVE. EMPLEADO","NOMBRE","PATERNO","MATERNO","AREA","TALLER","STATUS","OBJ"};
+			String columns[] = {"CVE. EMPLEADO","NOMBRE","PATERNO","MATERNO","TELEFONO", "ALMACEN", "AREA","TALLER","FECHA ALTA", "FECHA BAJA", "CORREO", "STATUS","OBJ"};
 
 			DefaultTableModel dtm = new DefaultTableModel();
 			dtm.setColumnIdentifiers(columns);
@@ -409,11 +409,11 @@ public class PnlEmpleadoConsulta extends JPanel
 		return lblCveEmpleado;
 	}
 	
-	private JTextField getTxtCveEmpleado() 
+	private JIntegerField getTxtCveEmpleado() 
 	{
 		if (txtCveEmpleado == null) 
 		{
-			txtCveEmpleado = new JUpperCaseField();
+			txtCveEmpleado = new JIntegerField();
 			txtCveEmpleado.setMinimumSize(new Dimension(300,22));
 			txtCveEmpleado.setMaximumSize(new Dimension(300,22));
 			txtCveEmpleado.setPreferredSize(new Dimension(300,22));
@@ -469,13 +469,24 @@ public class PnlEmpleadoConsulta extends JPanel
 			Empleado vo = new Empleado();
 			
 			if (rbCveEmpleado.isSelected()) 
-				vo.setCveEmpleado(txtCveEmpleado.getText().trim().equalsIgnoreCase("")? null : txtCveEmpleado.getText().trim());
+				vo.setCveEmpleado( (txtCveEmpleado.getInteger() == null || txtCveEmpleado.getInteger().intValue() == 0)? null : txtCveEmpleado.getInteger());
 		
 			if (rbNombre.isSelected()) 
 				vo.setNombre(txtNombre.getText().trim().equalsIgnoreCase("")? null : txtNombre.getText().trim());
 			
 			if (rbPaterno.isSelected()) 
-				vo.setNombre(txtPaterno.getText().trim().equalsIgnoreCase("")? null : txtPaterno.getText().trim());
+				vo.setPaterno(txtPaterno.getText().trim().equalsIgnoreCase("")? null : txtPaterno.getText().trim());
+			
+			if(rbAlmacen.isSelected())
+			{
+				if(cboAlmacen.getSelectedIndex() == 0)
+				{
+					padre.dialogo.dialogoMensajeAdvertencia("No ha seleccionado un almacen");
+					return;
+				}
+				
+				vo.setAlmacen((Almacen) cboAlmacen.getSelectedItem());
+			}
 			
 			if(rbArea.isSelected())
 			{
@@ -501,7 +512,7 @@ public class PnlEmpleadoConsulta extends JPanel
 			
 			if(lst.isEmpty())
 			{
-				padre.dialogo.dialogoMensajeAdvertencia("No se encontraron productos con el filtro seleccionado");
+				padre.dialogo.dialogoMensajeAdvertencia("No se encontraron empleados con el filtro seleccionado");
 				return;
 			}
 			

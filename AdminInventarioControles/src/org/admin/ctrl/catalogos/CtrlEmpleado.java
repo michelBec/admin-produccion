@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import org.admin.ctrl.comun.ControlComun;
 
+import entidades.hibernate.administracion.ado.EmpleadoADO;
 import entidades.hibernate.catalogos.ado.AlmacenADO;
 import entidades.hibernate.catalogos.ado.AreaADO;
 import entidades.hibernate.catalogos.ado.TallerADO;
@@ -75,15 +76,33 @@ public class CtrlEmpleado extends ControlComun
 		return unEmpleado;
 	}
 
-	public Empleado buscaEmpleadoXclave(Empleado vo) 
+	public void buscaEmpleadoXclave(Empleado vo) throws Exception 
 	{
-		return unEmpleado;
+		unEmpleado = null;
+		
+		EmpleadoADO unAdo = new EmpleadoADO();
+		unAdo.setObjeto(vo);
+		unAdo.setBusqueda(unAdo.new BuscaEmpleadoXClave());
+		Collection<?> col = getSesion().busquedaGenerica(unAdo);
+
+		if(! (col == null || col.isEmpty()))
+			unEmpleado = (Empleado) col.iterator().next();
 	}
 
 
-	public List<Empleado> buscaEmpleadosFiltrados(Empleado vo) {
-		// TODO Auto-generated method stub
-		return null;
+	@SuppressWarnings("unchecked")
+	public List<Empleado> buscaEmpleadosFiltrados(Empleado vo) throws Exception 
+	{
+		EmpleadoADO miADO = new EmpleadoADO();
+		miADO.setObjeto(vo);
+		miADO.setBusqueda(miADO.new BuscaEmpleadoXPropiedad());
+		Collection<?> col = getSesion().busquedaGenerica(miADO);
+		
+		if(col == null || col.isEmpty())
+			return new ArrayList<Empleado>();
+		
+		List<Empleado> list = (List<Empleado>) col.stream().collect(Collectors.toList());
+		return list;
 	}
 
 }

@@ -13,6 +13,8 @@ import org.admin.ctrl.catalogos.CtrlEmpleado;
 import org.neo.admin.gui.administracion.paneles.PnlEmpleado;
 import org.neo.admin.gui.administracion.paneles.PnlEmpleadoConsulta;
 import org.neo.admin.gui.infraestructura.CommonIFrame;
+import org.neo.admin.gui.infraestructura.EjecutaAccion;
+import org.neo.admin.gui.infraestructura.EjecutaProceso;
 
 import entidades.hibernate.catalogos.entidades.Almacen;
 import entidades.hibernate.catalogos.entidades.Area;
@@ -101,7 +103,7 @@ public class FrmEmpleado extends CommonIFrame
 	public void buscar() 
 	{
 		if(tpPaneles.getSelectedIndex() == 0)
-			pnlEmpleado.eventoBuscar();
+			pnlEmpleado.eventoBuscarXClaveEmpleado();
 		else
 			pnlEmpleadoConsulta.eventoBuscar();
 	}
@@ -164,6 +166,22 @@ public class FrmEmpleado extends CommonIFrame
 	{
 		tpPaneles.setSelectedIndex(0);
 		pnlEmpleado.muestraDetalleEmpleado();
+	}
+
+	public void eventoTxtCveEmpleado() 
+	{
+		EjecutaProceso.ejecutaAccion(new EjecutaAccion() {
+			
+			@Override
+			public void metodoAEjecutar() 
+			{
+				pnlEmpleado.eventoBuscarXClaveEmpleado();
+			}
+			
+			@Override
+			public void finalizar() {
+			}
+		}, this);
 	}
 	
 }

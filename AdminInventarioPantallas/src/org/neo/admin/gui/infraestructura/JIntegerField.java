@@ -7,10 +7,13 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 
 import javax.swing.JTextField;
+import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.PlainDocument;
+
+import sesion.infraestructura.utilerias.ImprimeConsola;
 
 public class JIntegerField extends JTextField
 {
@@ -232,18 +235,41 @@ public class JIntegerField extends JTextField
 
 	public void setInteger(Integer val)
 	{
-		if (val == null)
-		{
-			setLong(getDefaultNull());
-			return;
+		try {
+			if (val == null)
+			{
+				setLong(getDefaultNull());
+				return;
+			}
+			setInt(val.intValue());
+		} catch (Exception e) {
+			ImprimeConsola.imprimeMensaje(e);
 		}
-		setInt(val.intValue());
+		
+		
 	}
 
 	public void setInt(int val)
 	{
-		setText("" + Math.abs(val));
+		setText("" + val);
 	}
+	
+	@Override
+	public void setText(String t) {
+        try {
+            Document doc = getDocument();
+            if (doc instanceof AbstractDocument) {
+            	((AbstractDocument)doc).remove(0, doc.getLength());
+                ((AbstractDocument)doc).insertString(0, t, null);
+            }
+            else {
+                doc.remove(0, doc.getLength());
+                doc.insertString(0, t, null);
+            }
+        } catch (BadLocationException e) {
+
+        }
+    }
 
 	public boolean esConComas() 
 	{

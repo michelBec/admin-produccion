@@ -102,4 +102,21 @@ public class Almacen extends BaseEntity
 		return null;
 	}
 	
+	@Override
+	public boolean equals(Object obj) 
+	{
+		if (null == obj) 
+			return false;
+		
+		if (!(obj instanceof Almacen)) 
+			return false;
+		else 
+		{
+			Almacen mObj = (Almacen) obj;
+			if (null == this.getId() || null == mObj.getId()) 
+				return false;
+			else 
+				return (this.getId().equals(mObj.getId()));
+		}
+	}
 }

@@ -1,5 +1,6 @@
 package entidades.hibernate.catalogos.entidades;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Vector;
 
@@ -26,7 +27,7 @@ public class Empleado extends BaseEntity
 	private Integer id;
 	
 	@Column(name = "cve_empleado")
-	private String cveEmpleado;
+	private Integer cveEmpleado;
 	
 	@Column(name = "nombre")
 	private String nombre;
@@ -88,11 +89,11 @@ public class Empleado extends BaseEntity
 		this.id = id;
 	}
 
-	public String getCveEmpleado() {
+	public Integer getCveEmpleado() {
 		return cveEmpleado;
 	}
 
-	public void setCveEmpleado(String cveEmpleado) {
+	public void setCveEmpleado(Integer cveEmpleado) {
 		this.cveEmpleado = cveEmpleado;
 	}
 
@@ -200,9 +201,26 @@ public class Empleado extends BaseEntity
 		this.almacen = almacen;
 	}
 
-	public Vector toVector() {
-		// TODO Auto-generated method stub
-		return null;
+	public Vector<Object> toVector() 
+	{
+		SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+		
+		Vector<Object> v = new Vector<Object>();
+		v.add(cveEmpleado);
+		v.add(nombre);
+		v.add(paterno);
+		v.add(materno == null? "" : materno);
+		v.add(telefono == null? "" : telefono);
+		v.add(almacen == null? "" : almacen.getNombreAlmacen());
+		v.add(area == null? "" : area.getNombreArea());
+		v.add(taller == null? "" :taller.getNombreTaller());
+		v.add(fechaAlta == null? "" : sdf.format(fechaAlta));
+		v.add(fechaBaja == null? ""  :sdf.format(fechaBaja));
+		v.add(email == null? "" : email);
+		v.add(status == 1? "ACTIVO":"INACTIVO");
+		v.add(this);
+		
+		return v;
 	}
 
 	

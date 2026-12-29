@@ -15,8 +15,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import org.neo.admin.gui.administracion.FrmEmpleado;
-import org.neo.admin.gui.infraestructura.EjecutaAccion;
-import org.neo.admin.gui.infraestructura.EjecutaProceso;
 import org.neo.admin.gui.infraestructura.GenericRenderer;
 import org.neo.admin.gui.infraestructura.JDate;
 import org.neo.admin.gui.infraestructura.JIntegerField;
@@ -76,22 +74,42 @@ public class PnlEmpleado extends JPanel
 	
 	private void eventoTxtCveEmpleado() 
 	{
-		EjecutaProceso.ejecutaAccion(new EjecutaAccion() 
-		{
-			@Override
-			public void metodoAEjecutar() 
-			{
-				unPadre.buscar();
-			}
-			
-			@Override
-			public void finalizar(){}
-		}, unPadre);
+		unPadre.eventoTxtCveEmpleado();
 	}
 
+	public void eventoBuscarXClaveEmpleado() 
+	{
+		try 
+		{
+			if(getTxtCveEmpleado().getInteger() == null || getTxtCveEmpleado().getInteger().intValue() == 0)
+			{
+				unPadre.dialogo.dialogoMensajeAdvertencia("No ha ingresado una clave de empleado");
+				return;
+			}
+			
+			Empleado vo = new Empleado();
+			vo.setCveEmpleado(getTxtCveEmpleado().getInteger());
+			unPadre.getCtrl().buscaEmpleadoXclave(vo);
+		
+			if(unPadre.getCtrl().getUnEmpleado() == null)
+			{
+				unPadre.dialogo.dialogoMensajeAdvertencia("No se encontro la clave de empleado");
+				eventoNuevo();
+				return;
+			}
+		
+			muestraDetalleEmpleado();
+		}
+		catch (Exception e) 
+		{
+			ImprimeConsola.imprimeMensaje(e);
+			unPadre.dialogo.dialogoMensajeError("Ocurrio un problema al buscar la clave de empleado");
+		}
+	}
+	
 	public void eventoNuevo() 
 	{
-		txtCveEmpleado.setText("");
+		txtCveEmpleado.setInteger(null);
 		txtNombre.setText("");
 		txtPaterno.setText("");
 		txtMaterno.setText("");
@@ -99,7 +117,6 @@ public class PnlEmpleado extends JPanel
 		txtCorreo.setText("");
 		txtDireccion.setText("");
 		txtTelefono.setInteger(null);
-		txtFechaAlta.setDate(null);
 		txtFechaBaja.setDate(null);
 		chkActivo.setSelected(true);
 	
@@ -128,32 +145,50 @@ public class PnlEmpleado extends JPanel
 				vo.setDateCreate(new Date());
 			}
 			
-			vo.setCveEmpleado(txtCveEmpleado.getText().trim());
+			vo.setCveEmpleado(txtCveEmpleado.getInteger());
 			vo.setNombre(txtNombre.getText().trim());
 			vo.setPaterno(txtPaterno.getText().trim());
 			vo.setMaterno(txtMaterno.getText().trim());
-			vo.setCodigoPostal(txtCodigoPostal.getInteger());
 			vo.setDireccion(txtDireccion.getText().trim());
-			vo.setEmail(txtCorreo.getText().trim());
-			vo.setStatus(chkActivo.isSelected()? 1 : 0);
+			vo.setCodigoPostal(txtCodigoPostal.getInteger());
 			vo.setTelefono(txtTelefono.getInteger());
+			vo.setAlmacen(null);
 			vo.setArea(null);
 			vo.setTaller(null);
+
+			if(cboAlmacen.getSelectedIndex() > 0)
+				vo.setAlmacen( (Almacen) cboAlmacen.getSelectedItem());
 			
 			if(cboArea.getSelectedIndex() > 0)
 				vo.setArea( (Area) cboArea.getSelectedItem());
+
 			if(cboTaller.getSelectedIndex() > 0)
 				vo.setTaller( (Taller) cboTaller.getSelectedItem());
 			
+			
+			
+			vo.setEmail(txtCorreo.getText().trim());
+			vo.setStatus(chkActivo.isSelected()? 1 : 0);
+			
 			if(vo.getId() == null)
 			{
+				vo.setFechaAlta(new Date());
+				
 				unPadre.getCtrl().guardaEntidad(vo);
-				unPadre.dialogo.dialogoMensaje("Se guardo correctamente la informacion");
+				unPadre.dialogo.dialogoMensaje("Se guardo correctamente la informacion del empleado");
 			}
 			else
 			{
+				if(!chkActivo.isSelected())
+				{
+					if(!unPadre.dialogo.dialogoPregunta("Esta seguro que desea inactivar al empleado?"))
+						return;
+				
+					vo.setFechaBaja(new Date());
+				}
+				
 				unPadre.getCtrl().modificaEntidad(vo);
-				unPadre.dialogo.dialogoMensaje("Se actualizo correctamente la informacion");
+				unPadre.dialogo.dialogoMensaje("Se actualizo correctamente la informacion del empleado");
 			}
 
 			eventoNuevo();
@@ -167,7 +202,7 @@ public class PnlEmpleado extends JPanel
 	
 	private boolean validaDatosFormulario() throws Exception 
 	{
-		if(getTxtCveEmpleado().getText().trim().equalsIgnoreCase("")) 
+		if(getTxtCveEmpleado().getInteger() == null || getTxtCveEmpleado().getInteger().intValue() == 0) 
 		{
 			unPadre.dialogo.dialogoMensajeAdvertencia("No se ha dado una clave de empleado");
 			return false;
@@ -182,6 +217,12 @@ public class PnlEmpleado extends JPanel
 		if(getTxtPaterno().getText().trim().equalsIgnoreCase("")) 
 		{
 			unPadre.dialogo.dialogoMensajeAdvertencia("No se ha dado un apellido paterno del empleado");
+			return false;
+		}
+		
+		if(getCboAlmacen().getSelectedIndex() == 0)
+		{
+			unPadre.dialogo.dialogoMensajeAdvertencia("No ha seleccionado un almacen para el empleado");
 			return false;
 		}
 		
@@ -614,9 +655,9 @@ public class PnlEmpleado extends JPanel
 		if (txtCorreo == null) 
 		{
 			txtCorreo = new JTextField();
-			txtCorreo.setMinimumSize(new Dimension(300,22));
-			txtCorreo.setMaximumSize(new Dimension(300,22));
-			txtCorreo.setPreferredSize(new Dimension(300,22));
+			txtCorreo.setMinimumSize(new Dimension(300,26));
+			txtCorreo.setMaximumSize(new Dimension(300,26));
+			txtCorreo.setPreferredSize(new Dimension(300,26));
 		}
 		return txtCorreo;
 	}
@@ -725,53 +766,32 @@ public class PnlEmpleado extends JPanel
 		lstTalleres.stream().forEach(e -> cboTaller.addItem(e));
 	}
 
-	public void eventoBuscar() 
-	{
-		try 
-		{
-			if(getTxtCveEmpleado().getText().trim().equalsIgnoreCase(""))
-			{
-				unPadre.dialogo.dialogoMensajeAdvertencia("No ha ingresado una clave de empleado");
-				return;
-			}
-			
-			Empleado vo = new Empleado();
-			vo.setCveEmpleado(getTxtCveEmpleado().getText().trim());
-			vo = unPadre.getCtrl().buscaEmpleadoXclave(vo);
-		
-			if(vo == null)
-			{
-				unPadre.dialogo.dialogoMensajeAdvertencia("No se encontro la clave de empleado");
-				eventoNuevo();
-				return;
-			}
-		
-			unPadre.getCtrl().setUnEmpleado(vo);
-			muestraDetalleEmpleado();
-		}
-		catch (Exception e) 
-		{
-			ImprimeConsola.imprimeMensaje(e);
-			unPadre.dialogo.dialogoMensajeError("Ocurrio un problema al buscar la clave de empleado");
-		}
-	}
-
 	public void muestraDetalleEmpleado() 
 	{
-		txtCveEmpleado.setText(unPadre.getCtrl().getUnEmpleado().getCveEmpleado());
+		txtCveEmpleado.setInteger(unPadre.getCtrl().getUnEmpleado().getCveEmpleado());
 		txtNombre.setText(unPadre.getCtrl().getUnEmpleado().getNombre());
 		txtPaterno.setText(unPadre.getCtrl().getUnEmpleado().getPaterno());
 		txtMaterno.setText(unPadre.getCtrl().getUnEmpleado().getMaterno());
 		txtCodigoPostal.setInteger(unPadre.getCtrl().getUnEmpleado().getCodigoPostal());
 		txtCorreo.setText(unPadre.getCtrl().getUnEmpleado().getEmail());
 		txtDireccion.setText(unPadre.getCtrl().getUnEmpleado().getDireccion());
-		txtTelefono.setInteger(unPadre.getCtrl().getUnEmpleado().getTelefono());
+		txtTelefono.setText("" +unPadre.getCtrl().getUnEmpleado().getTelefono());
 		txtFechaAlta.setDate(unPadre.getCtrl().getUnEmpleado().getFechaAlta());
 		txtFechaBaja.setDate(unPadre.getCtrl().getUnEmpleado().getFechaBaja());
 		chkActivo.setSelected(unPadre.getCtrl().getUnEmpleado().getStatus().intValue() == 1? true : false);
 		
-		cboArea.setSelectedItem(unPadre.getCtrl().getUnEmpleado().getArea());
-		cboTaller.setSelectedItem(unPadre.getCtrl().getUnEmpleado().getTaller());
+		cboAlmacen.setSelectedIndex(0);
+		cboArea.setSelectedIndex(0);
+		cboTaller.setSelectedIndex(0);
+		
+		if(unPadre.getCtrl().getUnEmpleado().getAlmacen() != null)
+			cboAlmacen.setSelectedItem(unPadre.getCtrl().getUnEmpleado().getAlmacen());
+		
+		if(unPadre.getCtrl().getUnEmpleado().getArea() != null)
+			cboArea.setSelectedItem(unPadre.getCtrl().getUnEmpleado().getArea());
+		
+		if(unPadre.getCtrl().getUnEmpleado().getTaller() != null)
+			cboTaller.setSelectedItem(unPadre.getCtrl().getUnEmpleado().getTaller());
 	}
 	
 	private JLabel getLblAlmacen() 
