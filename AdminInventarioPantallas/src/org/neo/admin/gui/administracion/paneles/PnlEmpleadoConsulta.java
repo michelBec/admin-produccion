@@ -27,6 +27,7 @@ import entidades.hibernate.catalogos.entidades.Area;
 import entidades.hibernate.catalogos.entidades.Empleado;
 import entidades.hibernate.catalogos.entidades.Taller;
 import sesion.infraestructura.utilerias.ImprimeConsola;
+import entidades.hibernate.catalogos.entidades.Almacen;
 
 public class PnlEmpleadoConsulta extends JPanel
 {
@@ -47,9 +48,12 @@ public class PnlEmpleadoConsulta extends JPanel
 	private JRadioButton rbPaterno;
 	private JRadioButton rbArea;
 	private JRadioButton rbTaller;
+	private JRadioButton rbAlmacen;
+	private JComboBox<Almacen> cboAlmacen;
 	private JComboBox<Taller> cboTaller;
 	private JComboBox<Area> cboArea;
 	private FrmEmpleado padre;
+	private JLabel lblAlmacen;
 	
 	public PnlEmpleadoConsulta(FrmEmpleado padre)
 	{
@@ -113,6 +117,7 @@ public class PnlEmpleadoConsulta extends JPanel
 		bg.add(rbCveEmpleado);
 		bg.add(rbNombre);
 		bg.add(rbPaterno);
+		bg.add(rbAlmacen);
 		bg.add(rbArea);
 		bg.add(rbTaller);
 		
@@ -135,8 +140,8 @@ public class PnlEmpleadoConsulta extends JPanel
 			pnlCampos.add(getLblCveEmpleado(), gbc_lblCveEmpleado);
 			
 			GridBagConstraints gbc_txtCveEmpleado = new GridBagConstraints();
+			gbc_txtCveEmpleado.anchor = GridBagConstraints.WEST;
 			gbc_txtCveEmpleado.insets = new Insets(5,5,5,5);
-			gbc_txtCveEmpleado.fill = GridBagConstraints.WEST;
 			gbc_txtCveEmpleado.gridx = 1;
 			gbc_txtCveEmpleado.gridy = 0;
 			pnlCampos.add(getTxtCveEmpleado(), gbc_txtCveEmpleado);
@@ -163,8 +168,8 @@ public class PnlEmpleadoConsulta extends JPanel
 			pnlCampos.add(getTxtNombre(), gbc_txtNombre);
 			
 			GridBagConstraints gbc_rbNombre = new GridBagConstraints();
+			gbc_rbNombre.anchor = GridBagConstraints.WEST;
 			gbc_rbNombre.insets = new Insets(5,5,5,5);
-			gbc_rbNombre.fill = GridBagConstraints.WEST;
 			gbc_rbNombre.gridx = 2;
 			gbc_rbNombre.gridy = 1;
 			pnlCampos.add(getRbNombre(), gbc_rbNombre);
@@ -177,59 +182,80 @@ public class PnlEmpleadoConsulta extends JPanel
 			pnlCampos.add(getLblPaterno(), gbc_lblPaterno);
 			
 			GridBagConstraints gbc_txtPaterno = new GridBagConstraints();
+			gbc_txtPaterno.anchor = GridBagConstraints.WEST;
 			gbc_txtPaterno.insets = new Insets(5,5,5,5);
-			gbc_txtPaterno.fill = GridBagConstraints.WEST;
 			gbc_txtPaterno.gridx = 1;
 			gbc_txtPaterno.gridy = 2;
 			pnlCampos.add(getTxtPaterno(), gbc_txtPaterno);
 			
 			GridBagConstraints gbc_rbPaterno = new GridBagConstraints();
-			gbc_rbPaterno.insets = new Insets(5,5,5,5);
-			gbc_rbPaterno.fill = GridBagConstraints.WEST;
+			gbc_rbPaterno.anchor = GridBagConstraints.WEST;
+			gbc_rbPaterno.insets = new Insets(5, 5, 5, 0);
 			gbc_rbPaterno.gridx = 2;
 			gbc_rbPaterno.gridy = 2;
+			
 			pnlCampos.add(getRbPaterno(), gbc_rbPaterno);
+			GridBagConstraints gbc_lblAlmacen = new GridBagConstraints();
+			gbc_lblAlmacen.anchor = GridBagConstraints.EAST;
+			gbc_lblAlmacen.insets = new Insets(0, 0, 5, 5);
+			gbc_lblAlmacen.gridx = 0;
+			gbc_lblAlmacen.gridy = 3;
+			pnlCampos.add(getLblAlmacen(), gbc_lblAlmacen);
+			
+			GridBagConstraints gbc_cboAlmacen = new GridBagConstraints();
+			gbc_cboAlmacen.anchor = GridBagConstraints.WEST;
+			gbc_cboAlmacen.insets = new Insets(5,5,5,5);
+			gbc_cboAlmacen.gridx = 1;
+			gbc_cboAlmacen.gridy = 3;
+			pnlCampos.add(getCboAlmacen(), gbc_cboAlmacen);
+			
+			GridBagConstraints gbc_rbAlmacen = new GridBagConstraints();
+			gbc_rbAlmacen.anchor = GridBagConstraints.WEST;
+			gbc_rbAlmacen.insets = new Insets(5, 5, 5, 5);
+			gbc_rbAlmacen.gridx = 2;
+			gbc_rbAlmacen.gridy = 3;
+			pnlCampos.add(getRbAlmacen(), gbc_rbAlmacen);
 			
 			GridBagConstraints gbc_lblArea = new GridBagConstraints();
 			gbc_lblArea.anchor = GridBagConstraints.EAST;
 			gbc_lblArea.insets = new Insets(5, 5, 5, 5);
 			gbc_lblArea.gridx = 0;
-			gbc_lblArea.gridy = 3;
+			gbc_lblArea.gridy = 4;
 			pnlCampos.add(getLblArea(), gbc_lblArea);
 			
 			GridBagConstraints gbc_cboArea = new GridBagConstraints();
-			gbc_cboArea.fill = GridBagConstraints.WEST;
+			gbc_cboArea.anchor = GridBagConstraints.WEST;
 			gbc_cboArea.insets = new Insets(5, 5, 5, 5);
 			gbc_cboArea.gridx = 1;
-			gbc_cboArea.gridy = 3;
+			gbc_cboArea.gridy = 4;
 			pnlCampos.add(getCboArea(), gbc_cboArea);
 			
 			GridBagConstraints gbc_rbArea = new GridBagConstraints();
 			gbc_rbArea.anchor = GridBagConstraints.WEST;
 			gbc_rbArea.insets = new Insets(5,5,5,5);
 			gbc_rbArea.gridx = 2;
-			gbc_rbArea.gridy = 3;
+			gbc_rbArea.gridy = 4;
 			pnlCampos.add(getRbArea(), gbc_rbArea);
 			
 			GridBagConstraints gbc_lblTaller = new GridBagConstraints();
 			gbc_lblTaller.anchor = GridBagConstraints.EAST;
 			gbc_lblTaller.insets = new Insets(5,5,5,5);
 			gbc_lblTaller.gridx = 0;
-			gbc_lblTaller.gridy = 4;
+			gbc_lblTaller.gridy = 5;
 			pnlCampos.add(getLblTaller(), gbc_lblTaller);
 			
 			GridBagConstraints gbc_cboTaller = new GridBagConstraints();
 			gbc_cboTaller.anchor = GridBagConstraints.WEST;
 			gbc_cboTaller.insets = new Insets(5,5,5,5);
 			gbc_cboTaller.gridx = 1;
-			gbc_cboTaller.gridy = 4;
+			gbc_cboTaller.gridy = 5;
 			pnlCampos.add(getCboTaller(), gbc_cboTaller);
 			
 			GridBagConstraints gbc_rbTaller = new GridBagConstraints();
 			gbc_rbTaller.insets = new Insets(5,5,5,5);
 			gbc_rbTaller.anchor = GridBagConstraints.WEST;
 			gbc_rbTaller.gridx = 2;
-			gbc_rbTaller.gridy = 4;
+			gbc_rbTaller.gridy = 5;
 			pnlCampos.add(getRbTaller(), gbc_rbTaller);
 		}
 		return pnlCampos;
@@ -521,6 +547,7 @@ public class PnlEmpleadoConsulta extends JPanel
 
 			cboTaller.setRenderer(new renderCboTalleres());
 		}
+		
 		return cboTaller;
 	}
 	
@@ -542,5 +569,53 @@ public class PnlEmpleadoConsulta extends JPanel
 			rbTaller = new JRadioButton("");
 		}
 		return rbTaller;
+	}
+	
+	private JLabel getLblAlmacen() 
+	{
+		if (lblAlmacen == null) 
+		{
+			lblAlmacen = new JLabel("Almacen:");
+		}
+		return lblAlmacen;
+	}
+	
+	private JComboBox<Almacen> getCboAlmacen() 
+	{
+		if (cboAlmacen == null) 
+		{
+			cboAlmacen = new JComboBox<Almacen>();
+			cboAlmacen.setMinimumSize(new Dimension(300,22));
+			cboAlmacen.setMaximumSize(new Dimension(300,22));
+			cboAlmacen.setPreferredSize(new Dimension(300,22));
+			
+			Almacen unArea = new Almacen();
+			unArea.setId(new Integer(-1));
+			unArea.setNombreAlmacen("Seleccione un almacen");
+			cboAlmacen.addItem(unArea);
+	
+			cboAlmacen.setRenderer(new renderCboAlmacen());
+		}
+		return cboAlmacen;
+	}
+	
+	class renderCboAlmacen extends GenericRenderer
+    {
+		private static final long serialVersionUID = 1L;
+
+		public String getTexto(Object val)
+        {
+			Almacen unTipo = (Almacen) val;
+            return unTipo.getNombreAlmacen();
+        }
+    }
+	
+	private JRadioButton getRbAlmacen() 
+	{
+		if (rbAlmacen == null) 
+		{
+			rbAlmacen = new JRadioButton("");
+		}
+		return rbAlmacen;
 	}
 }

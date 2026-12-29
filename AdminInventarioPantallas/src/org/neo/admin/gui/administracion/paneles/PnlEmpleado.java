@@ -403,6 +403,7 @@ public class PnlEmpleado extends JPanel
 		}
 		return panel;
 	}
+	
 	private JLabel getLblCveEmpleado() 
 	{
 		if (lblCveEmpleado == null) 
@@ -464,6 +465,7 @@ public class PnlEmpleado extends JPanel
 		}
 		return txtDireccion;
 	}
+	
 	private JLabel getLblTelefono() 
 	{
 		if (lblTelefono == null) 
@@ -487,11 +489,13 @@ public class PnlEmpleado extends JPanel
 	
 	private JLabel getLblPaterno()
 	{
-		if (lblPaterno == null) {
+		if (lblPaterno == null) 
+		{
 			lblPaterno = new JLabel("Apellido paterno:");
 		}
 		return lblPaterno;
 	}
+	
 	private JUpperCaseField getTxtPaterno() 
 	{
 		if (txtPaterno == null)
@@ -503,14 +507,19 @@ public class PnlEmpleado extends JPanel
 		}
 		return txtPaterno;
 	}
-	private JLabel getLblMaterno() {
-		if (lblMaterno == null) {
+	
+	private JLabel getLblMaterno() 
+	{
+		if (lblMaterno == null) 
+		{
 			lblMaterno = new JLabel("Apellido materno:");
 		}
 		return lblMaterno;
 	}
-	private JUpperCaseField getTxtMaterno() {
-		if (txtMaterno == null) {
+	private JUpperCaseField getTxtMaterno() 
+	{
+		if (txtMaterno == null) 
+		{
 			txtMaterno = new JUpperCaseField();
 			txtMaterno.setMinimumSize(new Dimension(200,22));
 			txtMaterno.setMaximumSize(new Dimension(200,22));
@@ -521,7 +530,8 @@ public class PnlEmpleado extends JPanel
 	
 	private JLabel getLblArea() 
 	{
-		if (lblArea == null) {
+		if (lblArea == null) 
+		{
 			lblArea = new JLabel("Area:");
 		}
 		return lblArea;
@@ -535,24 +545,34 @@ public class PnlEmpleado extends JPanel
 		}
 		return lblFechaAlta;
 	}
+	
 	private JDate getTxtFechaAlta() 
 	{
-		if (txtFechaAlta == null) {
+		if (txtFechaAlta == null) 
+		{
 			txtFechaAlta = new JDate();
 			txtFechaAlta.setMinimumSize(new Dimension(120,22));
 			txtFechaAlta.setMaximumSize(new Dimension(120,22));
 			txtFechaAlta.setPreferredSize(new Dimension(120,22));
+			txtFechaAlta.setDate(new Date());
+			txtFechaAlta.setEditable(false);
 		}
 		return txtFechaAlta;
 	}
-	private JLabel getLblFechaBaja() {
-		if (lblFechaBaja == null) {
+	
+	private JLabel getLblFechaBaja() 
+	{
+		if (lblFechaBaja == null) 
+		{
 			lblFechaBaja = new JLabel("Fecha de baja:");
 		}
 		return lblFechaBaja;
 	}
-	private JDate getTxtFechaBaja() {
-		if (txtFechaBaja == null) {
+	
+	private JDate getTxtFechaBaja() 
+	{
+		if (txtFechaBaja == null)
+		{
 			txtFechaBaja = new JDate();
 			txtFechaBaja.setMinimumSize(new Dimension(120,22));
 			txtFechaBaja.setMaximumSize(new Dimension(120,22));
@@ -560,26 +580,39 @@ public class PnlEmpleado extends JPanel
 		}
 		return txtFechaBaja;
 	}
-	private JLabel getLblStatus() {
-		if (lblStatus == null) {
+	
+	private JLabel getLblStatus() 
+	{
+		if (lblStatus == null)
+		{
 			lblStatus = new JLabel("Estatus:");
 		}
 		return lblStatus;
 	}
-	private JCheckBox getChkActivo() {
-		if (chkActivo == null) {
+	
+	private JCheckBox getChkActivo() 
+	{
+		if (chkActivo == null) 
+		{
 			chkActivo = new JCheckBox("Activo");
+			chkActivo.setSelected(true);
 		}
 		return chkActivo;
 	}
-	private JLabel getLblCorreo() {
-		if (lblCorreo == null) {
+	
+	private JLabel getLblCorreo()
+{
+		if (lblCorreo == null) 
+		{
 			lblCorreo = new JLabel("Correo electronico:");
 		}
 		return lblCorreo;
 	}
-	private JTextField getTxtCorreo() {
-		if (txtCorreo == null) {
+	
+	private JTextField getTxtCorreo() 
+	{
+		if (txtCorreo == null) 
+		{
 			txtCorreo = new JTextField();
 			txtCorreo.setMinimumSize(new Dimension(300,22));
 			txtCorreo.setMaximumSize(new Dimension(300,22));

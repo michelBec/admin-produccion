@@ -53,17 +53,9 @@ public class FrmEmpleado extends CommonIFrame
 			public void stateChanged(ChangeEvent e) 
 			{
 				if(tpPaneles.getSelectedIndex() == 0)
-				{
-					menu.getCmdGuardar().setVisible(true);
-					menu.getCmdEliminar().setVisible(true);
-					menu.getCmdImprimir().setVisible(false);
-				}
+					menu.inhabilitaBotones(true, true, true, true, true);
 				else
-				{
-					menu.getCmdGuardar().setVisible(false);
-					menu.getCmdEliminar().setVisible(false);
-					menu.getCmdImprimir().setVisible(true);
-				}
+					menu.inhabilitaBotones(true, true, false, true, false);
 			}
 		});
 	}
@@ -79,12 +71,9 @@ public class FrmEmpleado extends CommonIFrame
 			pnlEmpleado.llenaComboAlmacenes(lstAlmacenes);
 			pnlEmpleado.llenaComboAreas(lstAreas);
 			pnlEmpleado.llenaComboTaller(lstTalleres);
-
+			
 			pnlEmpleadoConsulta.llenaComboAreas(lstAreas);
 			pnlEmpleadoConsulta.llenaComboTaller(lstTalleres);
-			
-			menu.getCmdEliminar().setVisible(true);
-			menu.getCmdImprimir().setVisible(false);
 		} 
 		catch (Exception e) 
 		{
